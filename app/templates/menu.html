@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Menu{% endblock %}
+{% block conteudo %}
+<h1>Olá, {{ current_user.nome }}</h1>
+<p class="hint">O que você quer fazer agora?</p>
+<div class="grid">
+  {% if current_user.perfil == 'diretora' %}
+  <a class="btn primary" style="min-height:110px" href="{{ url_for('folha.lancar') }}">Folha de pagamento<br>(lançar)</a>
+  <a class="btn" style="min-height:110px" href="{{ url_for('folha.resumo') }}">Resumo do mês</a>
+  {% endif %}
+  <a class="btn" style="min-height:110px" href="{{ url_for('funcionarios.lista') }}">Funcionários</a>
+  <span class="btn" style="min-height:110px;background:#ececec;border-color:#6f6f6f;color:#4d4d4d" aria-disabled="true">Documentos – em breve</span>
+</div>
+<p class="hint">A sessão termina após 30 minutos sem uso.</p>
+{% endblock %}

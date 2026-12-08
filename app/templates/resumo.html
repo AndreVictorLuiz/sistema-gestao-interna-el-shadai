@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Resumo do mês{% endblock %}
+{% block conteudo %}
+<p class="hint">Menu › Folha de pagamento › Resumo</p>
+<h1>Resumo de {{ '%02d/%d'|format(mes.month, mes.year) }}</h1>
+<p>Situação do mês: <strong>{{ 'Fechado' if fechado else 'Aberto' }}</strong>.{% if not fechado %} Confira os valores antes de fechar.{% endif %}</p>
+{% for categoria, msg in get_flashed_messages(with_categories=true) %}<div class="alert {{ categoria }}" role="status">{{ '✔' if categoria == 'ok' else '⚠' }} {{ msg }}</div>{% endfor %}
+<div class="card">
+<table>
+  <thead><tr><th>Funcionário</th><th class="n">Proventos</th><th class="n">Descontos</th><th class="n">Líquido</th><th>Situação</th></tr></thead>
+  <tbody>
+  {% for f in folhas %}
+    <tr><td>{{ f.funcionario.nome_completo }}</td><td class="n">{{ f.proventos|brl }}</td><td class="n">{{ f.descontos|brl }}</td><td class="n">{{ f.valor_liquido|brl }}</td><td>{{ '🔒 Fechado' if f.fechada else '◔ Aberto' }}</td></tr>
+  {% else %}
+    <tr><td colspan="5">Nenhuma folha lançada neste mês.</td></tr>
+  {% endfor %}
+  </tbody>
+  <tfoot><tr><th>Total do mês</th><th class="n">{{ totais.proventos|brl }}</th><th class="n">{{ totais.descontos|brl }}</th><th class="n">{{ totais.liquido|brl }}</th><th></th></tr></tfoot>
+</table>
+</div>
+<form method="get" class="card"><label for="mes">Escolher outro mês</label><input id="mes" name="mes" type="month" value="{{ mes_texto }}"><div class="acoes"><button class="btn" type="submit">Ver mês</button></div></form>
+<div class="acoes">
+  {% if folhas and not fechado %}<a class="btn primary" href="{{ url_for('folha.fechar', mes=mes_texto) }}">Fechar mês</a>{% endif %}
+  {% if not fechado %}<a class="btn" href="{{ url_for('folha.lancar') }}">Lançar folha</a>{% endif %}
+  <a class="btn" href="/">Voltar ao menu</a>
+</div>
+{% endblock %}

@@ -31,12 +31,39 @@ docs/prototipo/  # telas do protótipo (v0.1)
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+
+# cria o primeiro usuário (a senha é pedida no terminal; só o hash é guardado)
+flask --app app create-user diretora@escola.example "Nome da Diretora" --perfil diretora
+
+flask --app app run
+```
+Abra http://127.0.0.1:5000 e entre com o usuário criado.
+
+Variáveis de ambiente (fora do código): `SECRET_KEY`, `DATABASE_URL` (padrão: SQLite local; em produção, PostgreSQL), `COOKIE_SECURE=1` (em produção com HTTPS).
+
+## Testes e CI
+```bash
 pytest
 ```
+Os testes cobrem o cálculo da folha, as regras (mês fechado, folha duplicada, perfil), a validação de CPF,
+o login (inclusive bloqueio após 5 falhas), o controle de acesso por perfil e entradas maliciosas (XSS e SQL).
+O GitHub Actions executa a suíte a cada push e Pull Request (`.github/workflows/ci.yml`).
 
-## Requisitos
-Funcionais: RF01 login · RF02 cadastro · RF03 busca · RF04 lançar folha · RF05 histórico · RF06 fechar mês · RF07/RF08 PDFs (desejáveis).
-Segurança: senhas com hash scrypt, CSRF, consultas parametrizadas, autorização por perfil.
+## Requisitos implementados
+| Requisito | Situação |
+|---|---|
+| RF01 login por perfil, sessão de 30 min | feito |
+| RF02 cadastro de funcionário (CPF válido e único) | feito |
+| RF03 busca por nome ou CPF | feito |
+| RF04 lançar folha e calcular líquido | feito |
+| RF05 histórico/resumo por mês | feito |
+| RF06 fechar mês (só diretora) | feito |
+| RF07 documentos em PDF, RF08 relatório em PDF | desejáveis, fora desta versão |
 
-## Status
-Em desenvolvimento. Protótipo v0.1 das três telas em `docs/prototipo/`.
+## Segurança
+Senhas com hash scrypt (Werkzeug); CSRF em todos os formulários; consultas via SQLAlchemy (parametrizadas);
+autoescape do Jinja2 contra XSS; cabeçalho Content-Security-Policy; autorização por perfil em cada rota;
+erros genéricos ao usuário; CPF mascarado nas listagens; auditoria somente de inserção.
+
+## Limitações conhecidas
+Sem cálculo de encargos trabalhistas, integração bancária ou módulo de alunos (fora do escopo do MVP).

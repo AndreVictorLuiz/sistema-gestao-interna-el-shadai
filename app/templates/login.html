@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Entrar{% endblock %}
+{% block conteudo %}
+<div class="card" style="max-width:560px;margin:0 auto">
+  <h1>Entrar</h1>
+  <p class="hint">Use seu e-mail e senha de acesso.</p>
+  {% if erro %}<div class="alert err" role="alert"><strong>⚠ {{ erro }}</strong><br>Confira os dados e tente novamente.</div>{% endif %}
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <label for="email">E-mail</label>
+    <input id="email" name="email" type="email" autocomplete="username" value="{{ form.email.data or '' }}">
+    <label for="senha">Senha</label>
+    <input id="senha" name="senha" type="password" autocomplete="current-password">
+    <div class="acoes"><button class="btn primary" type="submit" style="width:100%">Entrar</button></div>
+  </form>
+</div>
+{% endblock %}

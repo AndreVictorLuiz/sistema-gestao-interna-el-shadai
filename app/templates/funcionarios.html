@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Funcionários{% endblock %}
+{% block conteudo %}
+<h1>Funcionários</h1>
+{% for categoria, msg in get_flashed_messages(with_categories=true) %}<div class="alert {{ categoria }}" role="status">✔ {{ msg }}</div>{% endfor %}
+<form method="get" class="card">
+  <label for="q">Buscar por nome ou CPF</label>
+  <input id="q" name="q" value="{{ termo }}">
+  <div class="acoes">
+    <button class="btn primary" type="submit">Buscar</button>
+    {% if current_user.perfil == 'diretora' %}<a class="btn" href="{{ url_for('funcionarios.novo') }}">Cadastrar funcionário</a>{% endif %}
+    <a class="btn" href="/">Voltar ao menu</a>
+  </div>
+</form>
+<div class="card">
+<table>
+  <thead><tr><th>Nome</th><th>Cargo</th><th>CPF</th><th>Situação</th></tr></thead>
+  <tbody>
+  {% for f in funcionarios %}
+    <tr><td>{{ f.nome_completo }}</td><td>{{ f.cargo }}</td><td>{{ f.cpf|cpf_mascarado }}</td><td>{{ 'Ativo' if f.status == 'ativo' else 'Inativo' }}</td></tr>
+  {% else %}
+    <tr><td colspan="4">Nenhum funcionário encontrado.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Confirmar fechamento{% endblock %}
+{% block conteudo %}
+<h1>Confirmar fechamento</h1>
+<div class="alert err" role="alertdialog" style="background:#fff4d6;border-color:#b7791f;color:#6b4a00">
+  <strong>⚠ Ao fechar {{ '%02d/%d'|format(mes.month, mes.year) }} não será possível alterar as folhas. Deseja continuar?</strong>
+</div>
+<form method="post" class="acoes">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="mes" value="{{ mes_texto }}">
+  <a class="btn" href="{{ url_for('folha.resumo', mes=mes_texto) }}" autofocus>Cancelar</a>
+  <button class="btn primary" type="submit">Sim, fechar mês</button>
+</form>
+{% endblock %}

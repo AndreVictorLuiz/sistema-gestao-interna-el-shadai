@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Lançar folha{% endblock %}
+{% macro erro(chave) %}{% if erros.get(chave) %}<div class="alert err" role="alert">⚠ {{ erros[chave] }}</div>{% endif %}{% endmacro %}
+{% block conteudo %}
+<p class="hint">Menu › Folha de pagamento</p>
+<h1>Lançar folha</h1>
+{% for categoria, msg in get_flashed_messages(with_categories=true) %}<div class="alert {{ categoria }}" role="status">✔ {{ msg }}</div>{% endfor %}
+{% if erros.get('geral') %}<div class="alert err" role="alert"><strong>⚠ {{ erros['geral'] }}</strong></div>{% elif erros %}<div class="alert err" role="alert"><strong>⚠ Corrija os campos indicados antes de salvar.</strong></div>{% endif %}
+<form method="post" class="card" novalidate>
+  {{ form.hidden_tag() }}
+  <div class="grid">
+    <div><label for="mes">Mês de referência</label>{{ form.mes(id='mes') }}{{ erro('mes') }}</div>
+    <div><label for="funcionario">Funcionário</label>{{ form.funcionario(id='funcionario') }}</div>
+  </div>
+  <div class="grid">
+    <div><label for="carga_horaria">Carga horária (horas)</label>{{ form.carga_horaria(id='carga_horaria') }}<div class="hint">Somente números.</div>{{ erro('carga_horaria') }}</div>
+    <div><label for="proventos">Proventos (R$)</label>{{ form.proventos(id='proventos') }}<div class="hint">Use vírgula nos centavos.</div>{{ erro('proventos') }}</div>
+    <div><label for="descontos">Descontos (R$)</label>{{ form.descontos(id='descontos') }}<div class="hint">Use vírgula nos centavos.</div>{{ erro('descontos') }}</div>
+  </div>
+  <p class="hint">O valor líquido (proventos − descontos) é calculado pelo sistema ao salvar.</p>
+  <div class="acoes">
+    <button class="btn primary" type="submit">Salvar lançamento</button>
+    <a class="btn" href="{{ url_for('folha.resumo') }}">Ver resumo do mês</a>
+    <a class="btn" href="/">Voltar ao menu</a>
+  </div>
+</form>
+{% endblock %}

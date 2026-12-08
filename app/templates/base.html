@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}Gestão Interna{% endblock %} – Colégio El Shadai</title>
+<style>
+:root{--pri:#0b3d6b;--txt:#1a1a1a;--mut:#4a4a4a;--line:#8a97a5;--err:#8a1c1c;--errbg:#fdecec;--ok:#0b5d2e;--okbg:#e7f6ec}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:var(--txt);background:#f4f6f8}
+header{background:var(--pri);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 24px;min-height:64px;gap:12px;flex-wrap:wrap}
+header a{color:#fff}
+main{max-width:1100px;margin:24px auto;padding:0 16px}
+h1{color:#082c4e;margin:0 0 8px}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input,select{width:100%;min-height:48px;font-size:18px;padding:0 12px;border:2px solid var(--line);border-radius:8px;background:#fff}
+:focus-visible{outline:4px solid #ffbf47;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:0 22px;font-size:18px;font-weight:bold;border-radius:8px;border:2px solid var(--pri);background:#fff;color:var(--pri);text-decoration:none;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--pri);color:#fff}
+.card{background:#fff;border:1px solid #c9d1d9;border-radius:12px;padding:24px;margin-bottom:18px}
+.alert{padding:12px 16px;border-radius:8px;border:2px solid;margin:12px 0}
+.alert.err{background:var(--errbg);border-color:#b42318;color:var(--err)}
+.alert.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.hint{font-size:15px;color:var(--mut)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px;border-bottom:1px solid #c9d1d9;text-align:left}
+th{background:#e8eef4}
+.n{text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+</style>
+</head>
+<body>
+<header>
+  <strong>Gestão Interna – Colégio El Shadai</strong>
+  {% if current_user.is_authenticated %}
+  <form method="post" action="{{ url_for('auth.sair') }}" style="margin:0">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <span>{{ current_user.nome }} ({{ current_user.perfil }})</span>
+    <button class="btn" type="submit">Sair</button>
+  </form>
+  {% endif %}
+</header>
+<main>{% block conteudo %}{% endblock %}</main>
+</body>
+</html>

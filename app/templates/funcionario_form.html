@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Cadastrar funcionário{% endblock %}
+{% macro campo(nome, rotulo, dica='') %}
+  <label for="{{ nome }}">{{ rotulo }}</label>
+  {{ caller() }}
+  {% if dica %}<div class="hint">{{ dica }}</div>{% endif %}
+  {% if erros.get(nome) %}<div class="alert err" role="alert">⚠ {{ erros[nome] }}</div>{% endif %}
+{% endmacro %}
+{% block conteudo %}
+<h1>Cadastrar funcionário</h1>
+{% if erros %}<div class="alert err" role="alert"><strong>⚠ Corrija os campos indicados antes de salvar.</strong></div>{% endif %}
+<form method="post" class="card" novalidate>
+  {{ form.hidden_tag() }}
+  {% call campo('nome_completo','Nome completo') %}{{ form.nome_completo(id='nome_completo') }}{% endcall %}
+  {% call campo('cpf','CPF','Somente números ou com pontos e traço.') %}{{ form.cpf(id='cpf') }}{% endcall %}
+  {% call campo('cargo','Cargo') %}{{ form.cargo(id='cargo') }}{% endcall %}
+  {% call campo('tipo_vinculo','Tipo de vínculo') %}{{ form.tipo_vinculo(id='tipo_vinculo') }}{% endcall %}
+  {% call campo('tipo_remuneracao','Tipo de remuneração') %}{{ form.tipo_remuneracao(id='tipo_remuneracao') }}{% endcall %}
+  {% call campo('valor_base','Valor base (R$)','Use vírgula nos centavos. Ex.: 3.000,00') %}{{ form.valor_base(id='valor_base') }}{% endcall %}
+  {% call campo('data_admissao','Data de admissão') %}<input id="data_admissao" name="data_admissao" type="date" value="{{ form.data_admissao.data or '' }}">{% endcall %}
+  <div class="acoes">
+    <button class="btn primary" type="submit">Salvar funcionário</button>
+    <a class="btn" href="{{ url_for('funcionarios.lista') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}
