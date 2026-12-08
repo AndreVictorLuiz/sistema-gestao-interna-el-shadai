@@ -1,4 +1,4 @@
-# Sequência de commits (rodar na raiz do repositório, depois de extrair o zip)
+# Sequência de commits
 
 ```bash
 git add app/__init__.py app/models/__init__.py app/utils.py app/security.py app/templates/base.html app/templates/erro.html
