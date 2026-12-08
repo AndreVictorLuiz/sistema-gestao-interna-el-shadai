@@ -14,7 +14,7 @@ db = SQLAlchemy()
 login_manager = LoginManager()
 csrf = CSRFProtect()
 
-MODULOS_DE_ROTAS = ("auth", "funcionarios", "folha")
+MODULOS_DE_ROTAS = ("auth", "funcionarios", "folha", "documentos")
 
 
 def create_app(config=None):

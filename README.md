@@ -58,7 +58,8 @@ O GitHub Actions executa a suíte a cada push e Pull Request (`.github/workflows
 | RF04 lançar folha e calcular líquido | feito |
 | RF05 histórico/resumo por mês | feito |
 | RF06 fechar mês (só diretora) | feito |
-| RF07 documentos em PDF, RF08 relatório em PDF | desejáveis, fora desta versão |
+| RF07 documentos padronizados em PDF (declaração de vínculo) | feito |
+| RF08 relatório mensal em PDF | desejável, fora desta versão |
 
 ## Segurança
 Senhas com hash scrypt (Werkzeug); CSRF em todos os formulários; consultas via SQLAlchemy (parametrizadas);

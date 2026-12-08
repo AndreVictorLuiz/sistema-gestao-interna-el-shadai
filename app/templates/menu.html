@@ -9,7 +9,7 @@
   <a class="btn" style="min-height:110px" href="{{ url_for('folha.resumo') }}">Resumo do mês</a>
   {% endif %}
   <a class="btn" style="min-height:110px" href="{{ url_for('funcionarios.lista') }}">Funcionários</a>
-  <span class="btn" style="min-height:110px;background:#ececec;border-color:#6f6f6f;color:#4d4d4d" aria-disabled="true">Documentos – em breve</span>
+  <a class="btn" style="min-height:110px" href="{{ url_for('documentos.lista') }}">Documentos (PDF)</a>
 </div>
 <p class="hint">A sessão termina após 30 minutos sem uso.</p>
 {% endblock %}

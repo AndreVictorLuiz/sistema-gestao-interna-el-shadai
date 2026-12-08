@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Documentos{% endblock %}
+{% block conteudo %}
+<p class="hint">Menu › Documentos</p>
+<h1>Documentos padronizados</h1>
+{% for categoria, msg in get_flashed_messages(with_categories=true) %}<div class="alert {{ categoria }}" role="alert">{{ '✔' if categoria == 'ok' else '⚠' }} {{ msg }}</div>{% endfor %}
+<form method="post" action="{{ url_for('documentos.gerar') }}" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="tipo">Documento</label>
+  <select id="tipo" name="tipo">{% for chave, nome in tipos.items() %}<option value="{{ chave }}">{{ nome }}</option>{% endfor %}</select>
+  <label for="funcionario">Funcionário</label>
+  <select id="funcionario" name="funcionario">{% for f in funcionarios %}<option value="{{ f.id }}">{{ f.nome_completo }} – {{ f.cargo }}</option>{% endfor %}</select>
+  <p class="hint">Os dados são preenchidos automaticamente a partir do cadastro. O PDF é baixado no seu aparelho.</p>
+  <div class="acoes"><button class="btn primary" type="submit">Gerar PDF</button><a class="btn" href="/">Voltar ao menu</a></div>
+</form>
+{% endblock %}

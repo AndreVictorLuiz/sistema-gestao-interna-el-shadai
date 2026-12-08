@@ -63,6 +63,17 @@ class FolhaPagamento(db.Model):
     funcionario = db.relationship("Funcionario", back_populates="folhas")
 
 
+class DocumentoGerado(db.Model):
+    """Registro de cada documento emitido (somente inserção)."""
+
+    __tablename__ = "documento_gerado"
+    id = db.Column(db.Integer, primary_key=True)
+    funcionario_id = db.Column(db.Integer, db.ForeignKey("funcionario.id"), nullable=False)
+    tipo = db.Column(db.String(40), nullable=False)
+    gerado_por = db.Column(db.Integer, db.ForeignKey("usuario.id"), nullable=False)
+    gerado_em = db.Column(db.DateTime, nullable=False, default=agora_utc)
+
+
 class RegistroAuditoria(db.Model):
     """Somente inserção: quem fez o quê e quando. Nunca guarda senha, CPF ou valores."""
 
